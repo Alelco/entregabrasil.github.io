@@ -117,17 +117,19 @@ a { color: inherit; }
       --circle-bg: #efefef;
       --circle-size: 56px;
       --line-width: 3px;
-      --line-gap: 7px;
-      --stub-height: 20px;
+      --stub-height: 24px;
       --title-color: #003a5d;
       --action-color: #004478;
       --text-color: #424242;
       --icon-color: #3b74a6;
 
       position: relative;
+      isolation: isolate;
+      box-sizing: border-box;
       max-width: 580px;
       margin: 0 auto;
-      padding: calc(var(--stub-height) + var(--line-gap) + 8px) 16px 16px;
+      padding: calc(var(--stub-height) + 8px) 0px 16px;
+      font-family: Verdana, "Segoe UI", Tahoma, sans-serif;
       list-style: none;
     }
 
@@ -136,38 +138,45 @@ a { color: inherit; }
       display: flex;
       align-items: flex-start;
       gap: 20px;
-      padding-bottom: 42px;
+      padding-bottom: 48px;
+    }
+
+    /* Mantém o trecho de linha do primeiro item proporcional aos demais */
+    .timeline-item--centered {
+      padding-bottom: 56px;
     }
 
     .timeline-item:last-child {
       padding-bottom: 0;
     }
 
-    /* Pequeno traço amarelo acima do primeiro círculo */
+    /* Traço amarelo superior contínuo até atrás do primeiro círculo */
     .timeline-item:first-child::before {
       content: "";
       position: absolute;
       left: calc((var(--circle-size) - var(--line-width)) / 2);
-      top: calc(-1 * (var(--stub-height) + var(--line-gap)));
+      top: calc(-1 * var(--stub-height));
+      height: calc(var(--stub-height) + var(--circle-size) / 2);
       width: var(--line-width);
-      height: var(--stub-height);
       background-color: var(--line-color);
-      border-radius: 2px;
+      z-index: 0;
     }
 
-    /* Linha amarela ligando os círculos com respiro branco */
+    /* Linha vertical contínua sem espaços, ligando do centro de um círculo ao próximo */
     .timeline-item:not(:last-child)::after {
       content: "";
       position: absolute;
       left: calc((var(--circle-size) - var(--line-width)) / 2);
-      top: calc(var(--circle-size) + var(--line-gap));
-      bottom: var(--line-gap);
+      top: calc(var(--circle-size) / 2);
+      bottom: calc(-1 * var(--circle-size) / 2);
       width: var(--line-width);
       background-color: var(--line-color);
-      border-radius: 2px;
+      z-index: 0;
     }
 
     .timeline-icon {
+      position: relative;
+      z-index: 1;
       flex-shrink: 0;
       width: var(--circle-size);
       height: var(--circle-size);
@@ -191,10 +200,10 @@ a { color: inherit; }
     }
 
     .timeline-title {
+      margin: 0 0 3px;
       font-size: 16px;
       font-weight: 700;
       color: var(--title-color);
-      margin-bottom: 3px;
     }
 
     .timeline-item--centered .timeline-title {
@@ -202,6 +211,7 @@ a { color: inherit; }
     }
 
     .timeline-desc {
+      margin: 0;
       font-size: 14px;
       color: var(--text-color);
     }
@@ -226,7 +236,11 @@ a { color: inherit; }
 
       .timeline-item {
         gap: 14px;
-        padding-bottom: 34px;
+        padding-bottom: 36px;
+      }
+
+      .timeline-item--centered {
+        padding-bottom: 44px;
       }
 
       .timeline-title {
