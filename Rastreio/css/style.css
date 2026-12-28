@@ -111,3 +111,129 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.timeline {
+      --line-color: #ecc219;
+      --circle-bg: #efefef;
+      --circle-size: 56px;
+      --line-width: 3px;
+      --line-gap: 7px;
+      --stub-height: 20px;
+      --title-color: #003a5d;
+      --action-color: #004478;
+      --text-color: #424242;
+      --icon-color: #3b74a6;
+
+      position: relative;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: calc(var(--stub-height) + var(--line-gap) + 8px) 16px 16px;
+      list-style: none;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 42px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Pequeno traço amarelo acima do primeiro círculo */
+    .timeline-item:first-child::before {
+      content: "";
+      position: absolute;
+      left: calc((var(--circle-size) - var(--line-width)) / 2);
+      top: calc(-1 * (var(--stub-height) + var(--line-gap)));
+      width: var(--line-width);
+      height: var(--stub-height);
+      background-color: var(--line-color);
+      border-radius: 2px;
+    }
+
+    /* Linha amarela ligando os círculos com respiro branco */
+    .timeline-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: calc((var(--circle-size) - var(--line-width)) / 2);
+      top: calc(var(--circle-size) + var(--line-gap));
+      bottom: var(--line-gap);
+      width: var(--line-width);
+      background-color: var(--line-color);
+      border-radius: 2px;
+    }
+
+    .timeline-icon {
+      flex-shrink: 0;
+      width: var(--circle-size);
+      height: var(--circle-size);
+      border-radius: 50%;
+      background-color: var(--circle-bg);
+      color: var(--icon-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-content {
+      padding-top: 6px;
+      line-height: 1.45;
+    }
+
+    /* Centraliza o texto quando o item tiver apenas uma linha de destaque */
+    .timeline-item--centered .timeline-content {
+      align-self: center;
+      padding-top: 0;
+    }
+
+    .timeline-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--title-color);
+      margin-bottom: 3px;
+    }
+
+    .timeline-item--centered .timeline-title {
+      margin-bottom: 0;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-color);
+    }
+
+    .timeline-action {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--action-color);
+      text-decoration: none;
+    }
+
+    .timeline-action:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .timeline {
+        --circle-size: 48px;
+      }
+
+      .timeline-item {
+        gap: 14px;
+        padding-bottom: 34px;
+      }
+
+      .timeline-title {
+        font-size: 15px;
+      }
+
+      .timeline-desc {
+        font-size: 13px;
+      }
+    }
